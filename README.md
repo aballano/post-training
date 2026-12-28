@@ -1,15 +1,9 @@
 # post-training
 
-Repositorio de SpaniSLM.
+Repositorio de CervantesLabs.
 
 ## Licencia y contribuciones
 
-**El proyecto se distribuye bajo Apache-2.0. Al contribuir, aceptas el CLA: en la máxima medida permitida por la ley, cedes a SpaniSLM los derechos económicos sobre tu aportación para integrarla en el proyecto.**
+El código se publica bajo [Apache-2.0](LICENSE). Conservas los derechos sobre tus aportaciones, que se incorporan por defecto bajo la misma licencia.
 
-Lee las condiciones antes de participar:
-
-- [Licencia Apache-2.0](LICENSE)
-- [Condiciones de contribución](CONTRIBUTING.md)
-- [Contributor License Agreement (CLA)](CLA.md)
-
-La participación es voluntaria y no remunerada, salvo acuerdo escrito. Los documentos no garantizan que nunca pueda existir una reclamación judicial; el CLA es una plantilla pendiente de revisión jurídica.
+Consulta [cómo contribuir](CONTRIBUTING.md) y, si usas un agente para abrir la PR, las [instrucciones para agentes](AGENTS.md).
