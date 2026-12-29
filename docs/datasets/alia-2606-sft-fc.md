@@ -33,6 +33,7 @@ Function-calling SFT mixture released by the Barcelona Supercomputing Center (BS
 | Conversations with emitted tool calls | 529,028 |
 | Rows with declared tools and no tool call (restraint signal) | 92,740 |
 | Rows without declared tools and no tool call (plain chat/QA) | 196,622 |
+| Remaining edge-case rows (14 `tool-ace` `tool_calls: "[]"`, 1 empty `glaive-fc-v2`) | 15 |
 | Parsed tool calls | 1,406,147 |
 | Malformed argument JSON (calls / rows) | 1,109 / 935 |
 | Missing call name / non-object arguments (calls) | 87 / 10 |
@@ -51,6 +52,7 @@ Zero-based global row indices from a manual check of controls and flagged rows:
 - **Controls:** `0` (`main`, no tools), `1` (`interactive_agent_v2`), `6` (`bsc-fc-v1`, `mix`, Spanish calls), `27` (`glm5_1_multilingual_stem`, no tools), `83` (`xitxat-fc`, `es`).
 - **Schema normalization:** `25` (`xlam-fc-60k`) uses nonstandard flat annotations; `2735` (`xlam-fc-60k`) has an unsupported schema type; `46` (`bsc-fc-v2`) mixes languages under `mix`.
 - **Defects:** `18` (`xitxat-fc`, list for string `meal_plan`) and `977` (`xitxat-fc`, 4 type mismatches); `39` (`toucan-sft`, unknown `search_wallpapers`) and `320` (`tool-ace`, unknown tools); `208` and `376` (`toucan-sft`, malformed JSON args); `98` (`tool-mind`, type mismatches) and `217` (`tool-mind`, missing required `id`); `405` (`glaive-fc-v2`, missing required arg); `1697` and `1949` (`xlam-fc-60k`, type mismatches on `height` and `longitude`).
+- **Remaining 15 rows:** `14` `tool-ace` rows (`en`, with declared tools) store `tool_calls: "[]"` (literal empty JSON array string), so they parsed as 0 calls and missed our `no_call` filter (`None` or `""`); 13 also have `content: None` on the final assistant message (e.g. `48912`, `58040`, `704226`) and 1 (`630880`) has a normal text answer. `1` `glaive-fc-v2` row (`723521`) has no declared tools, no tool calls, and `content: ""`. Filter out the 14 rows with empty assistant responses before training.
 
 ## Recommendation
 
